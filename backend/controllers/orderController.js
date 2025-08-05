@@ -4,10 +4,10 @@ import Stripe from "stripe"
 
 const stripe =  new Stripe(process.env.STRIPE_SECRET_KEY)
 
-// Placing user order for frontend
+
 const placeOrder = async (req, res) =>{
 
-    const frontend_url = 'http://localhost:5173';
+    const frontend_url = process.env.FRONTEND_URL;
     try {
         const newOrder = new orderModel({
             userId: req.body.userId,
@@ -71,7 +71,7 @@ const verifyOrder = async (req, res) =>{
     }
 }
 
-// user orders for frontend
+
 const userOrders = async (req,res) => {
     try {
         const orders = await orderModel.find({userId:req.body.userId})
@@ -82,7 +82,7 @@ const userOrders = async (req,res) => {
     }
 }
 
-// listing orders for admin panel
+
 const listOrders = async (req,res) =>{
    try {
     const orders = await orderModel.find({});
@@ -93,7 +93,7 @@ const listOrders = async (req,res) =>{
    } 
 }
 
-// api for updating order status
+
 const updateStatus = async (req, res) =>{
     try {
         await orderModel.findByIdAndUpdate(req.body.orderId,{status:req.body.status})

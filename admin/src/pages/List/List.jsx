@@ -12,6 +12,7 @@ const List = ({url}) => {
    
     if(response.data.success){
       setList(response.data.data)
+      console.log(response.data.data);
     }
     else{
       toast.error("Error")

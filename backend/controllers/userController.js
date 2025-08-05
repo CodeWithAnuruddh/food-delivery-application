@@ -3,6 +3,7 @@ import jwt from 'jsonwebtoken'
 import bcrypt from 'bcrypt'
 import validator from 'validator'
 
+
 //login user
 const loginUser = async (req,res) =>{
     const {email, password} = req.body;
@@ -28,7 +29,7 @@ const loginUser = async (req,res) =>{
 }
 
 const createToken = (id) =>{
-    return jwt.sign({id},process.env.JWT_SECRET)
+    return jwt.sign({id},process.env.JWT_SECRET_KEY)
 }
 
 //register user
